@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siravis Edu — Notes & Q&A</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-hover: #1a2338;
+      --border: #232f4b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Navbar */
+    header {
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 24px;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .badge-tag {
+      font-size: 0.7rem;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    /* Top Controls */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Layout Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Form Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Feed Items */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: 0.2s;
+    }
+
+    .item-card:hover {
+      border-color: #334469;
+    }
+
+    .item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .pill.uni {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+    }
+
+    .pill.school {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--primary);
+    }
+
+    .item-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .item-body {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .action-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Answers section inside Q&A */
+    .answers-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .answer-item {
+      background: rgba(11, 15, 25, 0.6);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .reply-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .reply-row input {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        SIRAVIS <span>EDU</span>
+        <span class="badge-tag">BETA</span>
+      </div>
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search subject, topic, or question..." />
+        <select id="levelFilter">
+          <option value="ALL">All Levels</option>
+          <option value="University">University</option>
+          <option value="School">School (O/L & A/L)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-bar">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabNotes" onclick="switchTab('notes')">📚 Shared Notes</button>
+        <button class="tab-btn" id="tabQA" onclick="switchTab('qa')">💬 Q&A Doubts</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Left: Create Form -->
+      <div class="card">
+        <h3 id="formTitle">Share a Study Note</h3>
+        <form id="postForm">
+          <div class="form-group">
+            <label>Level</label>
+            <select id="postLevel" required>
+              <option value="University">University</option>
+              <option value="School">School (O/L & A/L)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Subject / Module</label>
+            <input type="text" id="postSubject" placeholder="e.g., Surveying, Combined Maths, Python" required />
+          </div>
+          <div class="form-group">
+            <label id="titleLabel">Note Title</label>
+            <input type="text" id="postTitle" placeholder="e.g., Levelling & Contouring Quick Summary" required />
+          </div>
+          <div class="form-group">
+            <label id="contentLabel">Note Content / Resource Link</label>
+            <textarea id="postContent" rows="5" placeholder="Write key points, formulas, or paste Google Drive / PDF link..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Your Name / Batch (Optional)</label>
+            <input type="text" id="postAuthor" placeholder="e.g., Amiru (SUSL)" />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;" id="submitBtn">Publish Note</button>
+        </form>
+      </div>
+
+      <!-- Right: Feed -->
+      <div class="feed-list" id="feedContainer"></div>
+    </div>
+  </main>
+
+  <script>
+    let currentTab = 'notes';
+
+    // Default starter data so the platform looks alive immediately
+    const defaultNotes = [
+      {
+        id: 1,
+        level: 'University',
+        subject: 'Surveying Sciences',
+        title: 'Total Station Setup & Traversing Checklist',
+        content: '1. Centering & levelling over station point.\n2. Backsight (BS) zero set & check horizontal angle.\n3. Record Foresight (FS) distances and angles.\n4. Always close the traverse to check angular & linear misclosure.',
+        author: 'Amiru • SUSL',
+        upvotes: 14,
+        date: 'Dec 1, 2026'
+      },
+      {
+        id: 2,
+        level: 'School',
+        subject: 'A/L Combined Mathematics',
+        title: 'Integration By Parts — ILATE Rule',
+        content: 'Choose u in order: Inverse trig, Logarithmic, Algebraic, Trigonometric, Exponential.\nFormula: ∫u dv = uv - ∫v du',
+        author: 'Kurunegala Study Group',
+        upvotes: 22,
+        date: 'Nov 30, 2026'
+      }
+    ];
+
+    const defaultQuestions = [
+      {
+        id: 101,
+        level: 'University',
+        subject: 'Python Programming',
+        title: 'How to handle file not found errors cleanly in Python?',
+        content: 'When reading a CSV file in my script, it crashes if the file is missing. What is the cleanest way to handle this?',
+        author: 'First Year Student',
+        date: 'Dec 1, 2026',
+        answers: [
+          { author: 'Amiru', text: 'Wrap your open() block inside a try...except FileNotFoundError: block so you can print a clean message instead of crashing.' }
+        ]
+      },
+      {
+        id: 102,
+        level: 'School',
+        subject: 'A/L Physics',
+        title: 'Difference between emf and terminal potential difference?',
+        content: 'Can someone explain this clearly for structured essay questions?',
+        author: 'A/L 2027 Batch',
+        date: 'Nov 29, 2026',
+        answers: []
+      }
+    ];
+
+    let notes = JSON.parse(localStorage.getItem('siravis_edu_notes')) || defaultNotes;
+    let questions = JSON.parse(localStorage.getItem('siravis_edu_questions')) || defaultQuestions;
+
+    function saveData() {
+      localStorage.setItem('siravis_edu_notes', JSON.stringify(notes));
+      localStorage.setItem('siravis_edu_questions', JSON.stringify(questions));
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabNotes').classList.toggle('active', tab === 'notes');
+      document.getElementById('tabQA').classList.toggle('active', tab === 'qa');
+
+      if (tab === 'notes') {
+        document.getElementById('formTitle').innerText = 'Share a Study Note';
+        document.getElementById('titleLabel').innerText = 'Note Title';
+        document.getElementById('contentLabel').innerText = 'Note Content / Resource Link';
+        document.getElementById('submitBtn').innerText = 'Publish Note';
+      } else {
+        document.getElementById('formTitle').innerText = 'Ask a Question';
+        document.getElementById('titleLabel').innerText = 'Question Title';
+        document.getElementById('contentLabel').innerText = 'Explain your doubt';
+        document.getElementById('submitBtn').innerText = 'Post Question';
+      }
+      renderFeed();
+    }
+
+    document.getElementById('postForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const level = document.getElementById('postLevel').value;
+      const subject = document.getElementById('postSubject').value.trim();
+      const title = document.getElementById('postTitle').value.trim();
+      const content = document.getElementById('postContent').value.trim();
+      const author = document.getElementById('postAuthor').value.trim() || 'Anonymous Student';
+      const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      if (currentTab === 'notes') {
+        notes.unshift({ id: Date.now(), level, subject, title, content, author, upvotes: 1, date });
+      } else {
+        questions.unshift({ id: Date.now(), level, subject, title, content, author, date, answers: [] });
+      }
+
+      saveData();
+      this.reset();
+      renderFeed();
+    });
+
+    function upvoteNote(id) {
+      const note = notes.find(n => n.id === id);
+      if (note) {
+        note.upvotes += 1;
+        saveData();
+        renderFeed();
+      }
+    }
+
+    function addAnswer(qId) {
+      const input = document.getElementById(`reply-${qId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const q = questions.find(item => item.id === qId);
+      if (q) {
+        q.answers.push({ author: 'Student Peer', text });
+        saveData();
+        renderFeed();
+      }
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const levelFilter = document.getElementById('levelFilter').value;
+
+      container.innerHTML = '';
+
+      if (currentTab === 'notes') {
+        const filtered = notes.filter(n => {
+          const matchesLevel = levelFilter === 'ALL' || n.level === levelFilter;
+          const matchesSearch = n.title.toLowerCase().includes(query) ||
+                                n.subject.toLowerCase().includes(query) ||
+                                n.content.toLowerCase().includes(query);
+          return matchesLevel && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="card"><p style="color: var(--muted);">No notes match your filter yet. Be the first to share one!</p></div>`;
+          return;
+        }
+
+        filtered.forEach(note => {
+          const pillClass = note.level === 'University' ? 'uni' : 'school';
+          container.innerHTML += `
+            <div class="item-card">
+              <div class="item-meta">
+                <div>
+                  <span class="pill ${pillClass}">${note.level}</span>
+                  <strong style="margin-left: 8px; color: var(--text);">${note.subject}</strong>
+                </div>
+                <span>${note.date}</span>
+              </div>
+              <div class="item-title">${note.title}</div>
+              <div class="item-body">${note.content}</div>
+              <div class="item-footer">
+                <span style="color: var(--muted);">Shared by ${note.author}</span>
+                <button class="action-btn" onclick="upvoteNote(${note.id})">▲ Helpful (${note.upvotes})</button>
+              </div>
+            </div>
+          `;
+        });
+      } else {
+        const filtered = questions.filter(q => {
+          const matchesLevel = levelFilter === 'ALL' || q.level === levelFilter;
+          const matchesSearch = q.title.toLowerCase().includes(query) ||
+                                q.subject.toLowerCase().includes(query) ||
+                                q.content.toLowerCase().includes(query);
+          return matchesLevel && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="card"><p style="color: var(--muted);">No questions found. Ask your doubt on the left!</p></div>`;
+          return;
+        }
+
+        filtered.forEach(q => {
+          const pillClass = q.level === 'University' ? 'uni' : 'school';
+          const answersHTML = q.answers.map(a => `
+            <div class="answer-item">
+              <strong style="color: var(--accent); font-size: 0.8rem;">${a.author}:</strong>
+              <div>${a.text}</div>
+            </div>
+          `).join('');
+
+          container.innerHTML += `
+            <div class="item-card">
+              <div class="item-meta">
+                <div>
+                  <span class="pill ${pillClass}">${q.level}</span>
+                  <strong style="margin-left: 8px; color: var(--text);">${q.subject}</strong>
+                </div>
+                <span>${q.date}</span>
+              </div>
+              <div class="item-title">${q.title}</div>
+              <div class="item-body">${q.content}</div>
+              <div class="item-footer">
+                <span style="color: var(--muted);">Asked by ${q.author}</span>
+                <span style="color: var(--muted);">${q.answers.length} Answers</span>
+              </div>
+              <div class="answers-box">
+                ${answersHTML}
+                <div class="reply-row">
+                  <input type="text" id="reply-${q.id}" placeholder="Write an answer to help..." />
+                  <button class="btn-primary" onclick="addAnswer(${q.id})">Reply</button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderFeed);
+    document.getElementById('levelFilter').addEventListener('change', renderFeed);
+
+    // Initial render
+    renderFeed();
+  </script>
+</body>
+</html>
