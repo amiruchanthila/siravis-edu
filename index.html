@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siravis Edu — Notes & Q&A</title>
+  <title>Siravis Edu — Notes, Q&A & Video Lessons</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -13,6 +13,7 @@
       --primary: #3b82f6;
       --primary-hover: #2563eb;
       --accent: #10b981;
+      --video-accent: #f59e0b;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --radius: 12px;
@@ -44,7 +45,7 @@
     }
 
     .nav-container {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -78,7 +79,7 @@
 
     /* Main Container */
     .container {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 28px auto;
       padding: 0 20px;
     }
@@ -99,13 +100,15 @@
       padding: 5px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .tab-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
@@ -131,6 +134,11 @@
       border-radius: 8px;
       outline: none;
       font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .filters input, .filters select {
+      width: auto;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -157,9 +165,10 @@
       display: grid;
       grid-template-columns: 1fr 2fr;
       gap: 24px;
+      align-items: start;
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 880px) {
       .grid {
         grid-template-columns: 1fr;
       }
@@ -188,6 +197,10 @@
     .form-group label {
       font-size: 0.85rem;
       color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     /* Feed Items */
@@ -237,6 +250,11 @@
       color: var(--primary);
     }
 
+    .pill.teacher {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--video-accent);
+    }
+
     .item-title {
       font-size: 1.15rem;
       font-weight: 700;
@@ -250,6 +268,39 @@
       margin-bottom: 14px;
     }
 
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #060911;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-fallback-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .video-fallback-link:hover {
+      text-decoration: underline;
+    }
+
     .item-footer {
       display: flex;
       justify-content: space-between;
@@ -257,6 +308,8 @@
       border-top: 1px solid var(--border);
       padding-top: 12px;
       font-size: 0.85rem;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .action-btn {
@@ -313,11 +366,11 @@
         <span class="badge-tag">BETA</span>
       </div>
       <div class="filters">
-        <input type="text" id="searchInput" placeholder="Search subject, topic, or question..." />
+        <input type="text" id="searchInput" placeholder="Search subject, teacher, topic..." />
         <select id="levelFilter">
           <option value="ALL">All Levels</option>
-          <option value="University">University</option>
           <option value="School">School (O/L & A/L)</option>
+          <option value="University">University</option>
         </select>
       </div>
     </div>
@@ -328,6 +381,7 @@
       <div class="tabs">
         <button class="tab-btn active" id="tabNotes" onclick="switchTab('notes')">📚 Shared Notes</button>
         <button class="tab-btn" id="tabQA" onclick="switchTab('qa')">💬 Q&A Doubts</button>
+        <button class="tab-btn" id="tabVideos" onclick="switchTab('videos')">🎬 A/L Lesson Videos</button>
       </div>
     </div>
 
@@ -339,26 +393,41 @@
           <div class="form-group">
             <label>Level</label>
             <select id="postLevel" required>
-              <option value="University">University</option>
               <option value="School">School (O/L & A/L)</option>
+              <option value="University">University</option>
             </select>
           </div>
+
           <div class="form-group">
             <label>Subject / Module</label>
-            <input type="text" id="postSubject" placeholder="e.g., Surveying, Combined Maths, Python" required />
+            <input type="text" id="postSubject" placeholder="e.g., A/L Physics, Combined Maths, Surveying" required />
           </div>
+
+          <div class="form-group hidden" id="teacherGroup">
+            <label>Sir / Teacher Name</label>
+            <input type="text" id="postTeacher" placeholder="e.g., Sir / Teacher Name" />
+          </div>
+
+          <div class="form-group" id="videoUrlGroup" class="hidden">
+            <label>YouTube Video Link</label>
+            <input type="url" id="postVideoUrl" placeholder="https://www.youtube.com/watch?v=... or youtu.be/..." />
+          </div>
+
           <div class="form-group">
             <label id="titleLabel">Note Title</label>
-            <input type="text" id="postTitle" placeholder="e.g., Levelling & Contouring Quick Summary" required />
+            <input type="text" id="postTitle" placeholder="e.g., Electrostatics Revision Lesson" required />
           </div>
+
           <div class="form-group">
             <label id="contentLabel">Note Content / Resource Link</label>
-            <textarea id="postContent" rows="5" placeholder="Write key points, formulas, or paste Google Drive / PDF link..." required></textarea>
+            <textarea id="postContent" rows="4" placeholder="Write key points, formulas, or paste Google Drive / PDF link..." required></textarea>
           </div>
+
           <div class="form-group">
-            <label>Your Name / Batch (Optional)</label>
-            <input type="text" id="postAuthor" placeholder="e.g., Amiru (SUSL)" />
+            <label>Shared By (Optional)</label>
+            <input type="text" id="postAuthor" placeholder="e.g., Amiru • Kurunegala" />
           </div>
+
           <button type="submit" class="btn-primary" style="width: 100%;" id="submitBtn">Publish Note</button>
         </form>
       </div>
@@ -371,7 +440,6 @@
   <script>
     let currentTab = 'notes';
 
-    // Default starter data so the platform looks alive immediately
     const defaultNotes = [
       {
         id: 1,
@@ -420,30 +488,88 @@
       }
     ];
 
+    const defaultVideos = [
+      {
+        id: 201,
+        level: 'School',
+        subject: 'A/L Physics',
+        teacher: 'A/L Physics Lesson',
+        title: 'Mechanics & Newton Laws — Key Concepts Walkthrough',
+        content: 'Add your favorite sir/teacher YouTube lesson link using the form on the left to organize A/L lessons in one place.',
+        videoUrl: 'https://www.youtube.com/watch?v=kKKM8Y-u7ds',
+        author: 'Siravis Edu',
+        upvotes: 18,
+        date: 'Dec 1, 2026'
+      }
+    ];
+
     let notes = JSON.parse(localStorage.getItem('siravis_edu_notes')) || defaultNotes;
     let questions = JSON.parse(localStorage.getItem('siravis_edu_questions')) || defaultQuestions;
+    let videos = JSON.parse(localStorage.getItem('siravis_edu_videos')) || defaultVideos;
 
     function saveData() {
       localStorage.setItem('siravis_edu_notes', JSON.stringify(notes));
       localStorage.setItem('siravis_edu_questions', JSON.stringify(questions));
+      localStorage.setItem('siravis_edu_videos', JSON.stringify(videos));
+    }
+
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return null;
+      const cleanUrl = url.trim();
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /youtu\.be\/([a-zA-Z0-9_-]{11})/
+      ];
+      for (const regex of patterns) {
+        const match = cleanUrl.match(regex);
+        if (match && match[1]) {
+          return `https://www.youtube.com/embed/${match[1]}`;
+        }
+      }
+      return null;
     }
 
     function switchTab(tab) {
       currentTab = tab;
       document.getElementById('tabNotes').classList.toggle('active', tab === 'notes');
       document.getElementById('tabQA').classList.toggle('active', tab === 'qa');
+      document.getElementById('tabVideos').classList.toggle('active', tab === 'videos');
+
+      const teacherGroup = document.getElementById('teacherGroup');
+      const videoUrlGroup = document.getElementById('videoUrlGroup');
+      const videoUrlInput = document.getElementById('postVideoUrl');
+      const levelSelect = document.getElementById('postLevel');
 
       if (tab === 'notes') {
+        teacherGroup.classList.add('hidden');
+        videoUrlGroup.classList.add('hidden');
+        videoUrlInput.required = false;
         document.getElementById('formTitle').innerText = 'Share a Study Note';
         document.getElementById('titleLabel').innerText = 'Note Title';
         document.getElementById('contentLabel').innerText = 'Note Content / Resource Link';
+        document.getElementById('postContent').placeholder = 'Write key points, formulas, or paste Google Drive / PDF link...';
         document.getElementById('submitBtn').innerText = 'Publish Note';
-      } else {
+      } else if (tab === 'qa') {
+        teacherGroup.classList.add('hidden');
+        videoUrlGroup.classList.add('hidden');
+        videoUrlInput.required = false;
         document.getElementById('formTitle').innerText = 'Ask a Question';
         document.getElementById('titleLabel').innerText = 'Question Title';
         document.getElementById('contentLabel').innerText = 'Explain your doubt';
+        document.getElementById('postContent').placeholder = 'Describe the problem or concept you want help with...';
         document.getElementById('submitBtn').innerText = 'Post Question';
+      } else {
+        levelSelect.value = 'School';
+        teacherGroup.classList.remove('hidden');
+        videoUrlGroup.classList.remove('hidden');
+        videoUrlInput.required = true;
+        document.getElementById('formTitle').innerText = 'Add A/L Lesson Video';
+        document.getElementById('titleLabel').innerText = 'Lesson / Topic Title';
+        document.getElementById('contentLabel').innerText = 'Lesson Notes / Timestamps';
+        document.getElementById('postContent').placeholder = 'Key topics covered, important timestamps, or extra notes...';
+        document.getElementById('submitBtn').innerText = 'Publish Video Lesson';
       }
+
       renderFeed();
     }
 
@@ -451,26 +577,34 @@
       e.preventDefault();
       const level = document.getElementById('postLevel').value;
       const subject = document.getElementById('postSubject').value.trim();
+      const teacher = document.getElementById('postTeacher').value.trim() || 'A/L Teacher';
+      const videoUrl = document.getElementById('postVideoUrl').value.trim();
       const title = document.getElementById('postTitle').value.trim();
       const content = document.getElementById('postContent').value.trim();
-      const author = document.getElementById('postAuthor').value.trim() || 'Anonymous Student';
+      const author = document.getElementById('postAuthor').value.trim() || 'Student Contributor';
       const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
       if (currentTab === 'notes') {
         notes.unshift({ id: Date.now(), level, subject, title, content, author, upvotes: 1, date });
-      } else {
+      } else if (currentTab === 'qa') {
         questions.unshift({ id: Date.now(), level, subject, title, content, author, date, answers: [] });
+      } else {
+        videos.unshift({ id: Date.now(), level, subject, teacher, videoUrl, title, content, author, upvotes: 1, date });
       }
 
       saveData();
       this.reset();
+      if (currentTab === 'videos') {
+        document.getElementById('postLevel').value = 'School';
+      }
       renderFeed();
     });
 
-    function upvoteNote(id) {
-      const note = notes.find(n => n.id === id);
-      if (note) {
-        note.upvotes += 1;
+    function upvoteItem(type, id) {
+      const list = type === 'videos' ? videos : notes;
+      const item = list.find(n => n.id === id);
+      if (item) {
+        item.upvotes += 1;
         saveData();
         renderFeed();
       }
@@ -525,12 +659,12 @@
               <div class="item-body">${note.content}</div>
               <div class="item-footer">
                 <span style="color: var(--muted);">Shared by ${note.author}</span>
-                <button class="action-btn" onclick="upvoteNote(${note.id})">▲ Helpful (${note.upvotes})</button>
+                <button class="action-btn" onclick="upvoteItem('notes', ${note.id})">▲ Helpful (${note.upvotes})</button>
               </div>
             </div>
           `;
         });
-      } else {
+      } else if (currentTab === 'qa') {
         const filtered = questions.filter(q => {
           const matchesLevel = levelFilter === 'ALL' || q.level === levelFilter;
           const matchesSearch = q.title.toLowerCase().includes(query) ||
@@ -574,6 +708,48 @@
                   <input type="text" id="reply-${q.id}" placeholder="Write an answer to help..." />
                   <button class="btn-primary" onclick="addAnswer(${q.id})">Reply</button>
                 </div>
+              </div>
+            </div>
+          `;
+        });
+      } else {
+        const filtered = videos.filter(v => {
+          const matchesLevel = levelFilter === 'ALL' || v.level === levelFilter;
+          const matchesSearch = v.title.toLowerCase().includes(query) ||
+                                v.subject.toLowerCase().includes(query) ||
+                                (v.teacher && v.teacher.toLowerCase().includes(query)) ||
+                                v.content.toLowerCase().includes(query);
+          return matchesLevel && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="card"><p style="color: var(--muted);">No lesson videos match yet. Add an A/L video link on the left!</p></div>`;
+          return;
+        }
+
+        filtered.forEach(vid => {
+          const embedUrl = getYouTubeEmbedUrl(vid.videoUrl);
+          const pillClass = vid.level === 'University' ? 'uni' : 'school';
+          const playerHTML = embedUrl
+            ? `<div class="video-frame-wrap"><iframe src="${embedUrl}" title="${vid.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+            : `<a class="video-fallback-link" href="${vid.videoUrl}" target="_blank" rel="noopener noreferrer">▶ Open Video Link</a>`;
+
+          container.innerHTML += `
+            <div class="item-card">
+              <div class="item-meta">
+                <div>
+                  <span class="pill ${pillClass}">${vid.level}</span>
+                  <span class="pill teacher" style="margin-left: 6px;">${vid.teacher || 'A/L Teacher'}</span>
+                  <strong style="margin-left: 8px; color: var(--text);">${vid.subject}</strong>
+                </div>
+                <span>${vid.date}</span>
+              </div>
+              <div class="item-title">${vid.title}</div>
+              ${playerHTML}
+              <div class="item-body">${vid.content}</div>
+              <div class="item-footer">
+                <span style="color: var(--muted);">Added by ${vid.author}</span>
+                <button class="action-btn" onclick="upvoteItem('videos', ${vid.id})">▲ Helpful (${vid.upvotes})</button>
               </div>
             </div>
           `;
