@@ -1,82 +1,29 @@
-import { neon } from '@neondatabase/serverless';
-
-function cleanStr(val, max = 5000) {
-  if (typeof val !== 'string') return '';
-  return val.trim().slice(0, max);
-}
-
-function isSafeHttpUrl(url) {
-  if (!url) return true;
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
-
+import { db, cleanStr, json, checkOrigin, requireUser, requireAdmin, rateLimit, clientKey } from '../lib/security.js';
+function isSafeHttpUrl(value) { if (!value) return true; try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol); } catch { return false; } }
 export default async function handler(req, res) {
-  if (!process.env.DATABASE_URL) {
-    return res.status(500).json({ ok: false, error: 'DATABASE_URL is not configured' });
-  }
-  const sql = neon(process.env.DATABASE_URL);
-
   try {
-    if (req.method === 'GET') {
-      const rows = await sql`
-        SELECT id, level, subject, title, content, file_url AS "fileUrl", file_name AS "fileName", author, upvotes, created_at AS "createdAt"
-        FROM notes
-        ORDER BY id DESC
-        LIMIT 200
-      `;
-      return res.status(200).json({ ok: true, notes: rows });
-    }
-
+    const sql = db();
+    if (req.method === 'GET') { const rows = await sql`SELECT id, level, subject, title, content, file_url AS "fileUrl", file_name AS "fileName", author, upvotes, created_at AS "createdAt" FROM notes ORDER BY id DESC LIMIT 200`; return json(res, 200, { ok: true, notes: rows }); }
     if (req.method === 'POST') {
-      const level = cleanStr(req.body?.level, 50);
-      const subject = cleanStr(req.body?.subject, 120);
-      const title = cleanStr(req.body?.title, 200);
-      const content = cleanStr(req.body?.content, 8000);
-      const fileUrl = cleanStr(req.body?.fileUrl, 1000);
-      const fileName = cleanStr(req.body?.fileName, 160);
-      const author = cleanStr(req.body?.author, 80) || 'Student';
-
-      if (!level || !subject || !title || !content) {
-        return res.status(400).json({ ok: false, error: 'Please fill all required fields.' });
-      }
-      if (!isSafeHttpUrl(fileUrl)) {
-        return res.status(400).json({ ok: false, error: 'Resource URL must start with http:// or https://' });
-      }
-
-      const id = Date.now();
-      await sql`
-        INSERT INTO notes (id, level, subject, title, content, file_url, file_name, author, upvotes)
-        VALUES (${id}, ${level}, ${subject}, ${title}, ${content}, ${fileUrl}, ${fileName}, ${author}, 1)
-      `;
-      return res.status(201).json({ ok: true, id });
+      if (!checkOrigin(req)) return json(res, 403, { ok: false, error: 'Invalid request origin.' });
+      const user = requireUser(req, res); if (!user) return;
+      if (!await rateLimit(sql, `notes:${clientKey(req)}:${user.sub}`, 5, 300)) return json(res, 429, { ok: false, error: 'Please wait before sharing another note.' });
+      const level = cleanStr(req.body?.level, 50), subject = cleanStr(req.body?.subject, 120), title = cleanStr(req.body?.title, 200), content = cleanStr(req.body?.content, 8000), fileUrl = cleanStr(req.body?.fileUrl, 1000), fileName = cleanStr(req.body?.fileName, 160);
+      if (!level || !subject || !title || !content) return json(res, 400, { ok: false, error: 'Please fill all required fields.' });
+      if (!isSafeHttpUrl(fileUrl)) return json(res, 400, { ok: false, error: 'Resource URL must use HTTP or HTTPS.' });
+      const rows = await sql`INSERT INTO notes (level, subject, title, content, file_url, file_name, author, upvotes) VALUES (${level}, ${subject}, ${title}, ${content}, ${fileUrl || null}, ${fileName || 'Study Resource'}, ${user.name}, 1) RETURNING id`;
+      return json(res, 201, { ok: true, id: rows[0].id });
     }
-
     if (req.method === 'PATCH') {
-      const id = Number(req.body?.id);
-      if (!id) return res.status(400).json({ ok: false, error: 'Invalid ID' });
-      await sql`UPDATE notes SET upvotes = upvotes + 1 WHERE id = ${id}`;
-      return res.status(200).json({ ok: true });
+      if (!checkOrigin(req)) return json(res, 403, { ok: false, error: 'Invalid request origin.' });
+      const user = requireUser(req, res); if (!user) return;
+      if (!await rateLimit(sql, `vote:${clientKey(req)}:${user.sub}`, 30, 60)) return json(res, 429, { ok: false, error: 'Too many votes. Please try again shortly.' });
+      const id = Number(req.body?.id); if (!Number.isSafeInteger(id) || id <= 0) return json(res, 400, { ok: false, error: 'Invalid ID.' });
+      const inserted = await sql`INSERT INTO content_votes (user_id, resource_type, resource_id) VALUES (${user.sub}, 'note', ${id}) ON CONFLICT DO NOTHING RETURNING id`;
+      if (inserted.length) await sql`UPDATE notes SET upvotes = upvotes + 1 WHERE id = ${id}`;
+      return json(res, 200, { ok: true, voted: inserted.length > 0 });
     }
-
-    if (req.method === 'DELETE') {
-      const adminKey = req.headers['x-admin-key'];
-      if (!process.env.ADMIN_KEY || adminKey !== process.env.ADMIN_KEY) {
-        return res.status(401).json({ ok: false, error: 'Unauthorized admin key' });
-      }
-      const id = Number(req.body?.id);
-      if (!id) return res.status(400).json({ ok: false, error: 'Invalid ID' });
-      await sql`DELETE FROM notes WHERE id = ${id}`;
-      return res.status(200).json({ ok: true });
-    }
-
-    return res.status(405).json({ ok: false, error: 'Method not allowed' });
-  } catch (err) {
-    console.error('Notes API error:', err);
-    return res.status(500).json({ ok: false, error: 'Server error' });
-  }
+    if (req.method === 'DELETE') { if (!checkOrigin(req)) return json(res, 403, { ok: false, error: 'Invalid request origin.' }); if (!requireAdmin(req, res)) return; const id = Number(req.body?.id); if (!Number.isSafeInteger(id) || id <= 0) return json(res, 400, { ok: false, error: 'Invalid ID.' }); await sql`DELETE FROM notes WHERE id = ${id}`; return json(res, 200, { ok: true }); }
+    return json(res, 405, { ok: false, error: 'Method not allowed.' });
+  } catch (error) { console.error('Notes API error:', error); return json(res, 500, { ok: false, error: 'Server error.' }); }
 }
