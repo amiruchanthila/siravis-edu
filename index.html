@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siravis Edu — Sri Lanka's Student Notes, Q&A & A/L Video Hub</title>
-  <meta name="description" content="Share A/L and University study notes, past papers, Q&A doubts, and curated A/L lesson videos on Siravis Edu." />
+  <meta name="description" content="Sri Lanka’s student learning community. Share study notes, ask questions with images, and learn together on SIRAVIS EDU." />
+  <meta name="theme-color" content="#080d19" />
   <style>
     :root {
       --bg: #070b14;
@@ -803,6 +804,54 @@
         scroll-behavior: auto;
       }
     }
+
+    /* SIRAVIS EDU 2.0 premium layer */
+    :root { --surface-glass: rgba(16,23,38,.78); --shadow-premium: 0 20px 55px rgba(0,0,0,.28); }
+    body { background-attachment: fixed; }
+    header { padding-top: 12px; padding-bottom: 12px; }
+    .nav-container { max-width: 1280px; }
+    .brand { font-size: 1.48rem; letter-spacing: -.8px; }
+    .hero, .container, footer { max-width: 1280px; }
+    .hero-box { border-radius: 24px; padding: 30px; box-shadow: var(--shadow-premium), inset 0 1px 0 rgba(255,255,255,.08); }
+    .hero-text h1 { font-size: clamp(1.45rem, 3vw, 2.15rem); letter-spacing: -1px; }
+    .card, .item-card { border-radius: 18px; box-shadow: 0 14px 36px rgba(0,0,0,.16); }
+    .card { border-color: rgba(96,165,250,.2); }
+    .item-card { border-color: rgba(96,165,250,.15); }
+    .tab-btn { padding: 10px 18px; }
+    .btn-primary { border-radius: 10px; box-shadow: 0 8px 22px rgba(59,130,246,.22); }
+    .filters { gap: 7px; }
+    .nav-action { border: 1px solid var(--border); color: var(--text); background: rgba(16,23,38,.88); border-radius: 10px; padding: 9px 12px; font-weight: 700; cursor: pointer; }
+    .nav-action:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .account-chip { color: #a7f3d0; border-color: rgba(16,185,129,.3); background: rgba(16,185,129,.1); }
+    .upload-zone { border: 1px dashed rgba(96,165,250,.55); border-radius: 13px; padding: 13px; background: rgba(59,130,246,.055); }
+    .upload-zone input[type=file] { padding: 8px; border-style: dashed; }
+    .image-preview { display:none; width:100%; max-height:240px; object-fit:contain; margin-top:10px; border-radius:12px; border:1px solid var(--border); background:#050811; }
+    .community-image { display:block; max-width:100%; max-height:360px; object-fit:contain; margin:12px 0; border:1px solid var(--border); border-radius:13px; background:#050811; }
+    .modal-backdrop { position:fixed; inset:0; z-index:500; background:rgba(1,5,13,.78); backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; padding:18px; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { width:min(100%,440px); background:#101827; border:1px solid #2b3d5d; border-radius:20px; padding:24px; box-shadow:0 30px 90px rgba(0,0,0,.55); }
+    .modal-card h2 { margin-bottom:5px; font-size:1.35rem; }
+    .modal-sub { color:var(--muted); font-size:.9rem; margin-bottom:18px; }
+    .modal-card .form-group { margin-bottom:12px; }
+    .modal-actions { display:flex; gap:9px; margin-top:16px; }
+    .modal-actions button { flex:1; }
+    .text-button { background:none; border:0; color:#93c5fd; cursor:pointer; padding:8px; }
+    .review-panel { display:none; margin:0 0 18px; }
+    .review-panel.open { display:block; }
+    .review-item { padding:14px; border:1px solid var(--border); border-radius:12px; margin-top:10px; background:rgba(7,11,20,.5); }
+    .review-item img { max-height:190px; }
+    .review-actions { display:flex; gap:8px; margin-top:10px; }
+    .review-actions button { flex:1; }
+    .status-note { color:var(--muted); font-size:.82rem; margin-top:7px; }
+    .theme-light { --bg:#f4f7fc; --surface:#fff; --surface-2:#edf3fc; --surface-hover:#e7eef9; --border:#d5dfed; --text:#152238; --muted:#62738d; --surface-glass:rgba(255,255,255,.86); background-image:radial-gradient(circle at 12% 10%,rgba(59,130,246,.10),transparent 36%),radial-gradient(circle at 88% 18%,rgba(16,185,129,.08),transparent 34%); }
+    .theme-light header { background:rgba(248,251,255,.88); border-bottom-color:#dce6f4; }
+    .theme-light header.scrolled { background:rgba(248,251,255,.97); }
+    .theme-light .hero-box { background:linear-gradient(135deg,#fff 0%,#edf4ff 60%,#edfbf6 100%); }
+    .theme-light .stat-pill, .theme-light .item-card, .theme-light .card { background:rgba(255,255,255,.92); }
+    .theme-light input, .theme-light select, .theme-light textarea, .theme-light .tabs, .theme-light .nav-action { background:#fff; color:var(--text); }
+    .theme-light .answer-item { background:#f2f8ff; }
+    @media (max-width:760px) { .nav-container { align-items:flex-start; } .filters { width:100%; } .filters input { flex:1; min-width:140px; width:100%; } .hero-box { padding:22px 18px; } .stats-row { width:100%; } .stat-pill { flex:1; min-width:75px; } .modal-card { padding:19px; } }
+
   </style>
 </head>
 <body>
@@ -824,7 +873,9 @@
           <option value="School">School (O/L & A/L)</option>
           <option value="University">University</option>
         </select>
-        <button class="action-btn" id="adminToggleBtn" onclick="toggleAdmin()">Admin</button>
+        <button class="nav-action" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Toggle colour theme">☀ / ☾</button>
+        <button class="nav-action account-chip" id="accountBtn" type="button" onclick="openAuth()">Sign in</button>
+        <button class="nav-action" id="adminToggleBtn" type="button" onclick="toggleReviewPanel()" style="display:none;">Review</button>
       </div>
     </div>
   </header>
@@ -901,6 +952,15 @@
             <textarea id="postContent" rows="4" placeholder="Write key formulas, summary points, or instructions..." required></textarea>
           </div>
 
+          <div class="form-group hidden" id="questionImageGroup">
+            <label>Attach a question image (optional)</label>
+            <div class="upload-zone">
+              <input type="file" id="questionImageInput" accept="image/jpeg,image/png,image/webp" />
+              <small style="color:var(--muted);">JPG, PNG or WebP · up to 5 MB · educational images only</small>
+              <img id="questionImagePreview" class="image-preview" alt="Question image preview" />
+            </div>
+          </div>
+
           <div class="form-group">
             <label>Your Name / Batch (Optional)</label>
             <input type="text" id="postAuthor" placeholder="e.g., Amiru • SUSL" />
@@ -916,6 +976,31 @@
     </div>
   </main>
 
+  <section class="container review-panel" id="reviewPanel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div><h3>Community image review</h3><p style="color:var(--muted);font-size:.88rem;">AI-checked images wait here for a human decision.</p></div>
+        <button class="action-btn" onclick="loadReviewQueue()">Refresh queue</button>
+      </div>
+      <div id="reviewQueue"><p class="status-note">Open the review panel to load pending items.</p></div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-card">
+      <h2 id="authTitle">Welcome to SIRAVIS EDU</h2>
+      <p class="modal-sub" id="authSubtitle">Sign in to share knowledge with the community.</p>
+      <form id="authForm">
+        <div class="form-group" id="authNameGroup" style="display:none;"><label for="authName">Full name</label><input id="authName" autocomplete="name" maxlength="80" /></div>
+        <div class="form-group"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" required maxlength="254" /></div>
+        <div class="form-group"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="10" maxlength="128" /></div>
+        <div class="form-group" id="authRoleGroup" style="display:none;"><label for="authRole">Account type</label><select id="authRole"><option value="student">Student</option><option value="teacher">Teacher</option></select></div>
+        <div class="modal-actions"><button class="btn-primary" type="submit" id="authSubmit">Sign in</button><button class="action-btn" type="button" onclick="closeAuth()">Cancel</button></div>
+      </form>
+      <button class="text-button" id="authModeBtn" type="button" onclick="toggleAuthMode()">New here? Create an account</button>
+    </div>
+  </div>
+
   <footer>
     <span><strong>SIRAVIS EDU</strong> — Built for Sri Lankan Students</span>
     <span id="connIndicator">Connecting to server...</span>
@@ -928,7 +1013,11 @@
     let notes = [];
     let questions = [];
     let videos = [];
-    let adminKey = sessionStorage.getItem('siravis_admin_key') || '';
+    let currentUser = null;
+    let authMode = 'login';
+    let questionImageFile = null;
+    let themeMode = localStorage.getItem('siravis_theme') || 'dark';
+    document.body.classList.toggle('theme-light', themeMode === 'light');
 
     // Continuous scroll progress & header elevation
     window.addEventListener('scroll', () => {
@@ -1002,29 +1091,92 @@
       animateCount(document.getElementById('statNotes'), notes.length);
       animateCount(document.getElementById('statQA'), questions.length);
       animateCount(document.getElementById('statVideos'), videos.length);
-      document.getElementById('adminToggleBtn').innerText = adminKey ? 'Admin: ON' : 'Admin';
+      const adminBtn = document.getElementById('adminToggleBtn');
+      adminBtn.style.display = currentUser?.role === 'admin' ? 'inline-flex' : 'none';
+      const accountBtn = document.getElementById('accountBtn');
+      accountBtn.textContent = currentUser ? `${currentUser.name} · Sign out` : 'Sign in';
     }
 
-    function toggleAdmin() {
-      if (adminKey) {
-        adminKey = '';
-        sessionStorage.removeItem('siravis_admin_key');
-        showToast('Admin mode turned off');
-        updateStats();
-        renderFeed();
+    function toggleTheme() {
+      themeMode = themeMode === 'dark' ? 'light' : 'dark';
+      document.body.classList.toggle('theme-light', themeMode === 'light');
+      localStorage.setItem('siravis_theme', themeMode);
+    }
+
+    function openAuth() {
+      if (currentUser) {
+        fetch('/api/auth', { method: 'DELETE' }).then(() => { currentUser = null; updateStats(); showToast('Signed out'); });
         return;
       }
-      const entered = prompt('Enter ADMIN_KEY to enable moderation:');
-      if (entered && entered.trim()) {
-        adminKey = entered.trim();
-        sessionStorage.setItem('siravis_admin_key', adminKey);
-        showToast('Admin mode enabled');
-        updateStats();
-        renderFeed();
-      }
+      document.getElementById('authModal').classList.add('open');
+    }
+    function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
+    function toggleAuthMode() {
+      authMode = authMode === 'login' ? 'register' : 'login';
+      const registering = authMode === 'register';
+      document.getElementById('authTitle').textContent = registering ? 'Create your learning account' : 'Welcome back';
+      document.getElementById('authSubtitle').textContent = registering ? 'Join the Sri Lankan student and teacher community.' : 'Sign in to continue learning and sharing.';
+      document.getElementById('authNameGroup').style.display = registering ? 'block' : 'none';
+      document.getElementById('authRoleGroup').style.display = registering ? 'block' : 'none';
+      document.getElementById('authPassword').autocomplete = registering ? 'new-password' : 'current-password';
+      document.getElementById('authSubmit').textContent = registering ? 'Create account' : 'Sign in';
+      document.getElementById('authModeBtn').textContent = registering ? 'Already have an account? Sign in' : 'New here? Create an account';
+    }
+
+    async function refreshSession() {
+      try { const res = await fetch('/api/auth'); const data = await res.json(); currentUser = data.user || null; }
+      catch { currentUser = null; }
+      updateStats();
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('authSubmit'); button.disabled = true;
+      try {
+        const payload = { action: authMode, email: document.getElementById('authEmail').value.trim(), password: document.getElementById('authPassword').value };
+        if (authMode === 'register') { payload.name = document.getElementById('authName').value.trim(); payload.role = document.getElementById('authRole').value; }
+        const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await res.json(); if (!res.ok || !data.ok) throw new Error(data.error || 'Authentication failed');
+        currentUser = data.user; closeAuth(); document.getElementById('authForm').reset(); showToast('Welcome to SIRAVIS EDU'); updateStats();
+      } catch (error) { showToast(error.message); } finally { button.disabled = false; }
+    });
+
+    async function uploadCommunityImage(file, purpose) {
+      if (!file) return null;
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) throw new Error('Choose a JPG, PNG or WebP image up to 5 MB.');
+      const signatureRes = await fetch('/api/media-signature', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      const signatureData = await signatureRes.json(); if (!signatureRes.ok || !signatureData.ok) throw new Error(signatureData.error || 'Image upload unavailable');
+      const form = new FormData(); form.append('file', file); form.append('api_key', signatureData.apiKey); form.append('timestamp', signatureData.timestamp); form.append('folder', signatureData.folder); form.append('signature', signatureData.signature);
+      const uploadRes = await fetch(`https://api.cloudinary.com/v1_1/${signatureData.cloudName}/image/upload`, { method: 'POST', body: form });
+      const uploadData = await uploadRes.json(); if (!uploadRes.ok || !uploadData.secure_url) throw new Error('Image upload failed. Please try again.');
+      const reviewRes = await fetch('/api/moderate-image', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ imageUrl: uploadData.secure_url, purpose }) });
+      const reviewData = await reviewRes.json(); if (reviewData.status === 'rejected') throw new Error(reviewData.reason || 'Image rejected by safety review.');
+      return { url: uploadData.secure_url, status: reviewData.status || 'pending' };
+    }
+
+    async function toggleReviewPanel() {
+      const panel = document.getElementById('reviewPanel'); panel.classList.toggle('open');
+      if (panel.classList.contains('open')) await loadReviewQueue();
+    }
+
+    async function loadReviewQueue() {
+      const target = document.getElementById('reviewQueue'); target.innerHTML = '<p class="status-note">Loading review queue…</p>';
+      try {
+        const res = await fetch('/api/moderation'); const data = await res.json(); if (!res.ok || !data.ok) throw new Error(data.error || 'Could not load queue');
+        const items = [...(data.questions || []).map(x => ({...x,type:'question'})), ...(data.answers || []).map(x => ({...x,type:'answer'}))];
+        if (!items.length) { target.innerHTML = '<p class="status-note">No pending images. Nice work!</p>'; return; }
+        target.innerHTML = items.map(item => `<article class="review-item"><strong>${item.type === 'question' ? 'Question' : 'Answer'} · ${escapeHTML(item.author || 'Community member')}</strong><p>${escapeHTML(item.title || item.text || item.content || '')}</p>${item.imageUrl ? `<img class="community-image" src="${safeHref(item.imageUrl)}" alt="Image awaiting moderation" loading="lazy">` : ''}<div class="review-actions"><button class="btn-primary" onclick="moderateItem('${item.type}',${Number(item.id)},'approved')">Approve</button><button class="delete-btn" onclick="moderateItem('${item.type}',${Number(item.id)},'rejected')">Reject</button></div></article>`).join('');
+      } catch (error) { target.innerHTML = `<p class="status-note">${escapeHTML(error.message)}</p>`; }
+    }
+
+    async function moderateItem(type, id, status) {
+      const res = await fetch('/api/moderation', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type, id, status }) });
+      const data = await res.json(); if (!res.ok || !data.ok) { showToast(data.error || 'Review failed'); return; }
+      showToast(status === 'approved' ? 'Image approved' : 'Image rejected'); await loadReviewQueue(); await loadAll();
     }
 
     async function loadAll() {
+      await refreshSession();
       try {
         const [nRes, qRes, vRes] = await Promise.all([
           fetch('/api/notes'),
@@ -1078,6 +1230,8 @@
       const videoUrlInput = document.getElementById('postVideoUrl');
       const fileLinkGroup = document.getElementById('fileLinkGroup');
       const levelSelect = document.getElementById('postLevel');
+      const questionImageGroup = document.getElementById('questionImageGroup');
+      questionImageGroup.classList.toggle('hidden', tab !== 'qa');
 
       if (tab === 'notes') {
         teacherGroup.classList.add('hidden');
@@ -1116,6 +1270,7 @@
       e.preventDefault();
       const submitBtn = document.getElementById('submitBtn');
       submitBtn.disabled = true;
+      if (!currentUser) { submitBtn.disabled = false; openAuth(); showToast('Sign in before publishing.'); return; }
 
       const level = document.getElementById('postLevel').value;
       const subject = document.getElementById('postSubject').value.trim();
@@ -1133,7 +1288,9 @@
 
         if (currentTab === 'qa') {
           endpoint = '/api/questions';
-          payload = { level, subject, title, content, author };
+          let imageUrl = null;
+          if (questionImageFile) { const uploaded = await uploadCommunityImage(questionImageFile, 'question'); imageUrl = uploaded.url; }
+          payload = { level, subject, title, content, imageUrl };
         } else if (currentTab === 'videos') {
           endpoint = '/api/videos';
           payload = { level, subject, teacher, videoUrl, title, content, author };
@@ -1154,7 +1311,8 @@
         if (currentTab === 'videos') {
           document.getElementById('postLevel').value = 'School';
         }
-        showToast('Published live!');
+        showToast(data.status === 'pending' ? 'Question submitted for image review.' : 'Published successfully!');
+        questionImageFile = null; document.getElementById('questionImagePreview').style.display = 'none';
         await loadAll();
       } catch (err) {
         console.error(err);
@@ -1166,6 +1324,7 @@
     });
 
     async function upvoteItem(type, id, btnEl) {
+      if (!currentUser) { openAuth(); showToast('Sign in to mark content helpful.'); return; }
       if (btnEl) {
         btnEl.classList.remove('popped');
         void btnEl.offsetWidth;
@@ -1183,7 +1342,7 @@
     }
 
     async function deleteItem(type, id) {
-      if (!adminKey) return;
+      if (currentUser?.role !== 'admin') return;
       if (!confirm('Delete this post permanently?')) return;
 
       const endpointMap = {
@@ -1196,7 +1355,6 @@
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
-          'x-admin-key': adminKey
         },
         body: JSON.stringify({ id })
       });
@@ -1205,29 +1363,30 @@
         showToast('Post deleted');
         await loadAll();
       } else {
-        showToast('Invalid admin key or delete failed');
+        showToast('Admin permission required or delete failed.');
       }
     }
 
-    async function addAnswer(qId) {
-      const input = document.getElementById(`reply-${qId}`);
-      const text = input.value.trim();
-      if (!text) return;
+    function previewAnswerImage(input, qId) {
+      const file = input.files?.[0]; const preview = document.getElementById(`reply-preview-${qId}`);
+      if (!file) { preview.style.display = 'none'; return; }
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) { showToast('Choose JPG, PNG or WebP up to 5 MB.'); input.value = ''; preview.style.display = 'none'; return; }
+      preview.src = URL.createObjectURL(file); preview.style.display = 'block';
+    }
 
+    async function addAnswer(qId) {
+      if (!currentUser) { openAuth(); showToast('Sign in to answer questions.'); return; }
+      const input = document.getElementById(`reply-${qId}`);
+      const imageInput = document.getElementById(`reply-image-${qId}`);
+      const text = input.value.trim(); const file = imageInput?.files?.[0] || null;
+      if (!text && !file) return;
       input.disabled = true;
       try {
-        const res = await fetch('/api/answers', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ questionId: qId, author: 'Student Peer', text })
-        });
-        if (res.ok) {
-          showToast('Reply posted');
-          await loadAll();
-        }
-      } finally {
-        input.disabled = false;
-      }
+        let imageUrl = null; if (file) { const uploaded = await uploadCommunityImage(file, 'answer'); imageUrl = uploaded.url; }
+        const res = await fetch('/api/answers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ questionId: qId, text, imageUrl }) });
+        const data = await res.json(); if (!res.ok || !data.ok) throw new Error(data.error || 'Could not post answer');
+        showToast(data.status === 'pending' ? 'Image answer submitted for review.' : 'Answer posted'); await loadAll();
+      } catch (error) { showToast(error.message); } finally { input.disabled = false; }
     }
 
     function renderFeed() {
@@ -1265,7 +1424,7 @@
                  <a class="resource-link" href="${safeHref(note.fileUrl)}" target="_blank" rel="noopener noreferrer">Open Resource ↗</a>
                </div>`
             : '';
-          const delHTML = adminKey
+          const delHTML = currentUser?.role === 'admin'
             ? `<button class="delete-btn" onclick="deleteItem('notes', ${Number(note.id)})">Delete</button>`
             : '';
 
@@ -1311,9 +1470,10 @@
             <div class="answer-item">
               <strong style="color: var(--accent); font-size: 0.8rem;">${escapeHTML(a.author)}:</strong>
               <div>${escapeHTML(a.text)}</div>
+              ${a.imageUrl ? `<img class="community-image" src="${safeHref(a.imageUrl)}" alt="Answer attachment" loading="lazy">` : ''}
             </div>
           `).join('');
-          const delHTML = adminKey
+          const delHTML = currentUser?.role === 'admin'
             ? `<button class="delete-btn" onclick="deleteItem('questions', ${Number(q.id)})">Delete</button>`
             : '';
 
@@ -1328,6 +1488,7 @@
               </div>
               <div class="item-title">${escapeHTML(q.title)}</div>
               <div class="item-body">${escapeHTML(q.content)}</div>
+              ${q.imageUrl ? `<img class="community-image" src="${safeHref(q.imageUrl)}" alt="Question attachment" loading="lazy">` : ''}
               <div class="item-footer">
                 <span style="color: var(--muted);">Asked by ${escapeHTML(q.author)}</span>
                 <div class="footer-actions">
@@ -1341,6 +1502,7 @@
                   <input type="text" id="reply-${Number(q.id)}" placeholder="Write a helpful answer..." />
                   <button class="btn-primary" onclick="addAnswer(${Number(q.id)})">Reply</button>
                 </div>
+                <div class="upload-zone"><label for="reply-image-${Number(q.id)}">Attach answer image (optional)</label><input type="file" id="reply-image-${Number(q.id)}" accept="image/jpeg,image/png,image/webp" onchange="previewAnswerImage(this, ${Number(q.id)})" /><img id="reply-preview-${Number(q.id)}" class="image-preview" alt="Answer image preview" /></div>
               </div>
             </div>
           `;
@@ -1370,7 +1532,7 @@
           const playerHTML = embedUrl
             ? `<div class="video-frame-wrap"><iframe src="${embedUrl}" title="${escapeHTML(vid.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
             : `<div class="resource-link-box"><a class="resource-link" href="${safeHref(vid.videoUrl)}" target="_blank" rel="noopener noreferrer">▶ Watch Video Link ↗</a></div>`;
-          const delHTML = adminKey
+          const delHTML = currentUser?.role === 'admin'
             ? `<button class="delete-btn" onclick="deleteItem('videos', ${Number(vid.id)})">Delete</button>`
             : '';
 
@@ -1400,6 +1562,10 @@
       }
     }
 
+    document.getElementById('questionImageInput').addEventListener('change', (event) => {
+      questionImageFile = event.target.files?.[0] || null; const preview = document.getElementById('questionImagePreview');
+      if (questionImageFile) { if (!['image/jpeg','image/png','image/webp'].includes(questionImageFile.type) || questionImageFile.size > 5*1024*1024) { showToast('Choose JPG, PNG or WebP up to 5 MB.'); event.target.value=''; questionImageFile=null; preview.style.display='none'; return; } preview.src = URL.createObjectURL(questionImageFile); preview.style.display='block'; } else { preview.style.display='none'; }
+    });
     document.getElementById('searchInput').addEventListener('input', renderFeed);
     document.getElementById('levelFilter').addEventListener('change', renderFeed);
 

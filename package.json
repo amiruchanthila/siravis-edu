@@ -1,9 +1,18 @@
 {
   "name": "siravis-edu",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
   "dependencies": {
     "@neondatabase/serverless": "^0.9.0"
+  },
+  "devDependencies": {
+    "vercel": "^39.2.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
